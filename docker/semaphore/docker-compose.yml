@@ -1,6 +1,6 @@
 services:
   semaphore:
-    image:  semaphoreui/semaphore:v2.18.8
+    image:  semaphoreui/semaphore:v2.20.24
     container_name: semaphore_ui
     environment:
       - TZ=Europe/Paris
@@ -20,7 +20,14 @@ services:
     volumes:
       - /appli/docker/semaphore/requirements.txt:/etc/semaphore/requirements.txt
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "--max-time", "5", "http://127.0.0.1:3000/api/ping"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 60s
     networks:
       - backend
       - web
@@ -42,6 +49,12 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=${POSTGRES_DB}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     networks:
       - backend
     restart: unless-stopped
