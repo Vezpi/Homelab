@@ -9,6 +9,7 @@ Run `ansible/proxmox/provision_vm.yml` as a Semaphore Ansible task with inventor
 - The Semaphore runner must trust the Proxmox CA and have a verified guest SSH host key in `known_hosts`. Do not disable TLS or SSH host-key verification. Confirm the DNS record belongs to the new VM before connecting; a stale record could point to another host.
 - Select an SSH Key Store **user credential on the task inventory** matching an authorized public key for `vm_user`. Check that the same invocation makes this credential available to the dynamically added guest in your installed Semaphore version. The Proxmox API token is separate.
 - The Semaphore image installs `proxmoxer>=2.3,<3` and `requests>=2.31,<3` from `docker/semaphore/requirements.txt` on startup (mounted at `/etc/semaphore/requirements.txt`). Semaphore installs `ansible/proxmox/requirements.yml` (`community.proxmox:2.0.0`) unless **Skip Galaxy install** is enabled.
+- For an untagged `vmbr0` guest, verify the provisioning user and separated API token effectively have `SDN.Use` on `/sdn/zones/localnetwork/vmbr0` before cloning. The existing VLAN-zone grant alone may not cover this local bridge; do not broaden privileges without review.
 
 ## Semaphore variables
 
@@ -32,9 +33,9 @@ Survey inputs:
 | `vm_cpu` | `1` core |
 | `vm_ram_gib` | `2` GiB |
 | `vm_disk_gib` | `4` GiB, absolute disk size |
-| `vm_vlan` | `vlan66` bridge/VNet name |
+| `vm_vlan` | `vlan66` bridge/VNet name (unchanged default) |
 
-Only `vlan66` maps to a DNS suffix (`lab.vezpi.com`); other VLANs fail before cloning. DHCP/DNS must publish `<hostname>.lab.vezpi.com` for that VNet.
+Configure the survey choice for `vm_vlan` with the exact lowercase values `vlan66` and `vmbr0`. `vlan66` maps to `lab.vezpi.com`; `vmbr0` maps to `mgmt.vezpi.com`. The latter selects the native, untagged Mgmt bridge (`net0: virtio,bridge=vmbr0`, with no `tag=`). `pbr0`, uppercase variants and other values fail validation before the API call. The Mgmt network must provide guest DHCP, publish `<hostname>.mgmt.vezpi.com` to the runner's DNS, and permit SSH to the guest; existing host records do not establish guest registration.
 
 ## What happens
 
