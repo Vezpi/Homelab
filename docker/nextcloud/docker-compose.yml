@@ -11,6 +11,12 @@ services:
       - MYSQL_DATABASE=${MYSQL_DATABASE}
       - MYSQL_USER=${MYSQL_USER}
       - MARIADB_AUTO_UPGRADE=1
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     networks:
       - backend
     restart: always
@@ -18,6 +24,11 @@ services:
   redis:
     image: redis:alpine
     container_name: nextcloud_redis
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -Fxq PONG"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     networks:
       - backend
     restart: always
@@ -25,6 +36,16 @@ services:
   core:
     image: nextcloud:35-fpm-alpine
     container_name: nextcloud_core
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - 'exit(@stream_socket_client("tcp://127.0.0.1:9000", timeout: 3) === false ? 1 : 0);'
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
     volumes:
       - /appli/data/nextcloud/data:/var/www/html
       - /data/cloud/Documents:/mnt/data/Documents
@@ -48,6 +69,12 @@ services:
   web:
     build: ./web
     container_name: nextcloud_web
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/status.php"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
     volumes:
       - /appli/data/nextcloud/data:/var/www/html:ro
     depends_on:
@@ -82,6 +109,17 @@ services:
       - MYSQL_DATABASE=${MYSQL_DATABASE}
       - MYSQL_USER=${MYSQL_USER}
     entrypoint: /cron.sh
+    healthcheck:
+      # The image's entrypoint execs `busybox crond` as PID 1.
+      test:
+        - CMD-SHELL
+        - >-
+          test -r /var/www/html/cron.php &&
+          tr '\000' '\n' < /proc/1/cmdline | grep -Fxq crond
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
     depends_on:
       - db
       - redis
