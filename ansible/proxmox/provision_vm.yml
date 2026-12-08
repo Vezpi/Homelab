@@ -169,7 +169,7 @@
       ansible.builtin.assert:
         that:
           - cloudinit_wait.rc in [0, 2]
-          - "cloudinit_wait.stdout is search('(?m)^status: done\\s*$')"
+          - "cloudinit_wait.stdout is search('(?m)^\\.*status: done\\s*$')"
         fail_msg: "VMID {{ provisioned_vmid }} cloud-init status is not complete (rc {{ cloudinit_wait.rc }}); VM left intact for inspection."
 
     - name: Set guest timezone
