@@ -1,6 +1,6 @@
 services:
   homeassistant:
-    image: homeassistant/home-assistant:2026.11
+    image: homeassistant/home-assistant:2026.12
     container_name: homeassistant_core
     hostname: homeassistant_core
     volumes:
