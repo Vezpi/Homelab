@@ -12,7 +12,7 @@
 
         - name: Check node availability
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/system/status"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/system/status"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -21,7 +21,7 @@
 
         - name: Trigger firmware check
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/check"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/check"
             method: POST
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -30,7 +30,7 @@
 
         - name: Check VIP status 
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/diagnostics/interface/get_vip_status"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/diagnostics/interface/get_vip_status"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -40,7 +40,7 @@
 
         - name: Wait for check to complete
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/status"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/status"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -140,7 +140,7 @@
 
         - name: Enable CARP maintenance mode
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/diagnostics/interface/carp_status/maintenance"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/diagnostics/interface/carp_status/maintenance"
             method: POST
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -151,7 +151,7 @@
 
         - name: Trigger firmware {{ firmware_action }}
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/{{ firmware_action }}"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/{{ firmware_action }}"
             method: POST
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -160,7 +160,7 @@
 
         - name: Check if the {{ firmware_action }} is running
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/running"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/running"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -190,7 +190,7 @@
 
         - name: Check firmware version
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/status"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/status"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -203,7 +203,7 @@
 
         - name: Check VIP status 
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/diagnostics/interface/get_vip_status"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/diagnostics/interface/get_vip_status"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -213,7 +213,7 @@
 
         - name: Disable CARP maintenance mode
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/diagnostics/interface/carp_status/maintenance"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/diagnostics/interface/carp_status/maintenance"
             method: POST
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -265,7 +265,7 @@
 
         - name: Enable CARP maintenance mode
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/diagnostics/interface/carp_status/maintenance"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/diagnostics/interface/carp_status/maintenance"
             method: POST
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -280,7 +280,7 @@
 
         - name: Trigger firmware {{ firmware_action }}
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/{{ firmware_action }}"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/{{ firmware_action }}"
             method: POST
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -289,7 +289,7 @@
 
         - name: Check if the {{ firmware_action }} is running
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/running"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/running"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -319,7 +319,7 @@
 
         - name: Check firmware version
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/core/firmware/status"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/core/firmware/status"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -332,7 +332,7 @@
 
         - name: Check VIP status 
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/diagnostics/interface/get_vip_status"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/diagnostics/interface/get_vip_status"
             method: GET
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
@@ -342,7 +342,7 @@
 
         - name: Disable CARP maintenance mode
           ansible.builtin.uri:
-            url: "https://{{ opnsense_host }}/api/diagnostics/interface/carp_status/maintenance"
+            url: "https://{{ ansible_host }}:{{ opnsense_https_port }}/api/diagnostics/interface/carp_status/maintenance"
             method: POST
             user: "{{ opnsense_api_key }}"
             password: "{{ opnsense_api_secret }}"
