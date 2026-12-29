@@ -1,6 +1,6 @@
 services:
   semaphore:
-    image:  semaphoreui/semaphore:v2.20.24
+    image:  semaphoreui/semaphore:v2.20.26
     container_name: semaphore_ui
     environment:
       - TZ=Europe/Paris
